@@ -25,13 +25,17 @@ export const trueKeys = <K extends string>(r: Record<K, boolean>): K[] =>
 export const capitalize = (str: string): string =>
   str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
 
+// interactsh-server matches only ids whose correlation part uses the xid
+// alphabet and whose nonce uses z-base-32 (isCorrelationID in pkg/server/util.go).
+const xidAlphabet = '0123456789abcdefghijklmnopqrstuv';
+const zbase32Alphabet = 'ybndrfg8ejkmcpqxot1uwisza345h769';
+
 /**
- * Generates a random string of specified length
+ * Generates a random string of specified length: an xid correlation id when
+ * lettersOnly is set, otherwise a z-base-32 nonce
  */
 export const generateRandomString = (length: number, lettersOnly: boolean = false): string => {
-  const characters = lettersOnly
-    ? 'abcdefghijklmnopqrstuvwxyz'
-    : 'abcdefghijklmnopqrstuvwxyz0123456789';
+  const characters = lettersOnly ? xidAlphabet : zbase32Alphabet;
   let result = '';
   for (let i = 0; i < length; i += 1) {
     result += characters.charAt(Math.floor(Math.random() * characters.length));
