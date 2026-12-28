@@ -26,7 +26,8 @@ export const capitalize = (str: string): string =>
   str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
 
 // interactsh-server matches only ids whose correlation part uses the xid
-// alphabet and whose nonce uses z-base-32 (isCorrelationID in pkg/server/util.go).
+// alphabet and whose nonce uses z-base-32 (isCorrelationID in
+// projectdiscovery/interactsh's pkg/server/util.go).
 const xidAlphabet = '0123456789abcdefghijklmnopqrstuv';
 const zbase32Alphabet = 'ybndrfg8ejkmcpqxot1uwisza345h769';
 
