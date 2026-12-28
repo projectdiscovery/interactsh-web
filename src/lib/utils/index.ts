@@ -32,6 +32,14 @@ const xidAlphabet = '0123456789abcdefghijklmnopqrstuv';
 const zbase32Alphabet = 'ybndrfg8ejkmcpqxot1uwisza345h769';
 
 /**
+ * Reports whether a stored correlation id uses only the xid alphabet. An id
+ * generated before the alphabets were fixed can hold w-z, which
+ * interactsh-server never matches, so such an id has to be registered again.
+ */
+export const isXidCorrelationId = (id: string): boolean =>
+  id.length > 0 && [...id].every((c) => xidAlphabet.includes(c));
+
+/**
  * Generates a random string of specified length: an xid correlation id when
  * lettersOnly is set, otherwise a z-base-32 nonce
  */

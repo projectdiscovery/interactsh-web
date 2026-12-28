@@ -32,6 +32,7 @@ import { Tab } from '@/lib/types/tab';
 import { View } from '@/lib/types/view';
 import { ThemeName, getTheme } from '@/theme';
 import { writeStoredData, getStoredData, defaultStoredData, flushStoredData } from '@/lib/localStorage';
+import { isXidCorrelationId } from '@/lib/utils';
 import RequestDetailsWrapper from './components/requestDetailsWrapper';
 import RequestsTableWrapper from './components/requestsTableWrapper';
 import './styles.scss';
@@ -276,7 +277,7 @@ const HomePage = () => {
 
     let registrationIntervalId: number | undefined;
 
-    if (storedData.correlationId === '') {
+    if (!isXidCorrelationId(storedData.correlationId)) {
       setLoaderAnimationMode('loading');
       setIsRegistered(false);
       const timeoutId = setTimeout(() => {
