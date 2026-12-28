@@ -30,8 +30,8 @@ export const capitalize = (str: string): string =>
  */
 export const generateRandomString = (length: number, lettersOnly: boolean = false): string => {
   const characters = lettersOnly
-    ? 'abcdefghijklmnopqrstuvwxyz'
-    : 'abcdefghijklmnopqrstuvwxyz0123456789';
+    ? '0123456789abcdefghijklmnopqrstuv' // xid
+    : 'ybndrfg8ejkmcpqxot1uwisza345h769'; // z-base-32
   let result = '';
   for (let i = 0; i < length; i += 1) {
     result += characters.charAt(Math.floor(Math.random() * characters.length));
