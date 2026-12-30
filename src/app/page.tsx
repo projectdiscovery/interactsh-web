@@ -278,6 +278,9 @@ const HomePage = () => {
     let registrationIntervalId: number | undefined;
 
     if (!isXidCorrelationId(storedData.correlationId)) {
+      // A returning user with an old id keeps their saved host, token and
+      // tabs if registering again fails; only a first visit starts over.
+      const isFirstVisit = storedData.correlationId === '';
       setLoaderAnimationMode('loading');
       setIsRegistered(false);
       const timeoutId = setTimeout(() => {
@@ -287,8 +290,10 @@ const HomePage = () => {
             setIsRegistered(true);
           })
           .catch(() => {
-            localStorage.clear();
-            setStoredData(defaultStoredData);
+            if (isFirstVisit) {
+              localStorage.clear();
+              setStoredData(defaultStoredData);
+            }
             setLoaderAnimationMode('server_error');
             setIsRegistered(false);
           });
