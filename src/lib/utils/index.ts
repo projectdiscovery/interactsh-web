@@ -1,3 +1,5 @@
+import type { StoredData } from '@/lib/types/storedData';
+
 export type TupleToRecord<X extends readonly string[]> = {
   [K in X[number]]: null;
 };
@@ -38,6 +40,30 @@ const zbase32Alphabet = 'ybndrfg8ejkmcpqxot1uwisza345h769';
  */
 export const isXidCorrelationId = (id: string): boolean =>
   id.length > 0 && [...id].every((c) => xidAlphabet.includes(c));
+
+/**
+ * Returns the data of a new registration with what the user saved before it:
+ * the old tabs with their notes and interactions, notification settings,
+ * response export and filter. The tab of the new id is added after the old
+ * tabs and selected.
+ */
+export const keepSavedData = (registered: StoredData, saved: StoredData): StoredData => {
+  const increment = saved.increment + 1;
+  const newTabs = registered.tabs.map((tab) => ({ ...tab, name: increment.toString() }));
+  return {
+    ...registered,
+    tabs: saved.tabs.concat(newTabs),
+    selectedTab: newTabs[0] ?? registered.selectedTab,
+    increment,
+    data: saved.data,
+    notes: saved.notes,
+    telegram: saved.telegram,
+    slack: saved.slack,
+    discord: saved.discord,
+    responseExport: saved.responseExport,
+    filter: saved.filter,
+  };
+};
 
 /**
  * Generates a random string of specified length: an xid correlation id when

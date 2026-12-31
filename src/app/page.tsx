@@ -32,7 +32,7 @@ import { Tab } from '@/lib/types/tab';
 import { View } from '@/lib/types/view';
 import { ThemeName, getTheme } from '@/theme';
 import { writeStoredData, getStoredData, defaultStoredData, flushStoredData } from '@/lib/localStorage';
-import { isXidCorrelationId } from '@/lib/utils';
+import { isXidCorrelationId, keepSavedData } from '@/lib/utils';
 import RequestDetailsWrapper from './components/requestDetailsWrapper';
 import RequestsTableWrapper from './components/requestsTableWrapper';
 import './styles.scss';
@@ -286,7 +286,9 @@ const HomePage = () => {
       const timeoutId = setTimeout(() => {
         register(storedData.host, storedData.token, false, false)
           .then((data) => {
-            setStoredData(data);
+            // the new id starts with no interactions; a returning user keeps
+            // what they saved under the old one
+            setStoredData(isFirstVisit ? data : keepSavedData(data, getStoredData()));
             setIsRegistered(true);
           })
           .catch(() => {
