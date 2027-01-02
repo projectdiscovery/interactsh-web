@@ -65,7 +65,7 @@ const CustomHost = ({ handleCloseDialog }: CustomHostP) => {
           inputValue.replace(/(^\w+:|^)\/\//, ''),
           tokenInputValue,
           inputValue !== host && tokenInputValue === token,
-          inputValue === host && tokenInputValue !== token
+          inputValue === host && tokenInputValue !== token && oldData.correlationId !== ''
         )
           .then((d) => {
             localStorage.clear();
